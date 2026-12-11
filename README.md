@@ -170,3 +170,7 @@ tests/           verificadores, validação e integração MCP
 data/            tarefas geradas (train, test, heldout)
 results/         métricas e cada plano gerado, por configuração (JSON)
 ```
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
