@@ -1,0 +1,3592 @@
+{
+ "summary": {
+  "name": "base-no-rag",
+  "split": "test",
+  "n": 100,
+  "adapter": null,
+  "tool_rag": false,
+  "traj_rag": false,
+  "rounds": 0,
+  "success": 0.0,
+  "multi_step_success": 0.0,
+  "first_try_success": 0.0,
+  "tool_recall": 1.0,
+  "by_steps": {
+   "2": {
+    "n": 67,
+    "success": 0.0
+   },
+   "3": {
+    "n": 18,
+    "success": 0.0
+   },
+   "4": {
+    "n": 15,
+    "success": 0.0
+   }
+  },
+  "by_template": {
+   "announce_pr_title": 0.0,
+   "assign_latest_labeled": 0.0,
+   "assign_to_last_author": 0.0,
+   "branch_checkout": 0.0,
+   "branch_checkout_write": 0.0,
+   "branch_for_issue": 0.0,
+   "chat_to_issue": 0.0,
+   "checkout_latest_pr_branch": 0.0,
+   "comment_and_close": 0.0,
+   "comment_last_hash": 0.0,
+   "commit_and_announce": 0.0,
+   "commit_and_push": 0.0,
+   "copy_file": 0.0,
+   "date_to_file_commit": 0.0,
+   "forward_message": 0.0,
+   "issue_and_announce": 0.0,
+   "label_and_assign": 0.0,
+   "latest_issue_comment": 0.0,
+   "merge_and_announce": 0.0,
+   "merge_close_announce": 0.0,
+   "open_pr_current": 0.0,
+   "pr_first_file": 0.0,
+   "pr_with_reviewer": 0.0,
+   "read_last_commit_file": 0.0,
+   "todo_to_issue": 0.0,
+   "write_commit": 0.0
+  },
+  "seconds": 113.4,
+  "sec_per_task": 1.134
+ },
+ "rows": [
+  {
+   "id": "test-100000-branch_checkout",
+   "template": "branch_checkout",
+   "n_steps": 2,
+   "request": "preciso de uma branch chore/deploy-74, cria e me coloca nela",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "chore/deploy-74"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "chore/deploy-74"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100001-read_last_commit_file",
+   "template": "read_last_commit_file",
+   "n_steps": 3,
+   "request": "abre aí o primeiro arquivo que o último commit mexeu",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_checkout\",\n      \"args\": {\n        \"branch\": \"main\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_show",
+      "args": {
+       "revision": "{{s1.commits[0].hash}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s2.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s3.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100002-comment_and_close",
+   "template": "comment_and_close",
+   "n_steps": 2,
+   "request": "Responde a issue 9 no repositório gateway com \"Precisamos de mais detalhes\" e marca como fechada",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "gateway",
+       "number": 9,
+       "body": "Precisamos de mais detalhes"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "gateway",
+       "number": 9
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100003-assign_latest_labeled",
+   "template": "assign_latest_labeled",
+   "n_steps": 2,
+   "request": "Encontra a issue aberta mais recente com a etiqueta enhancement no repositório checkout e designa sofia",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_list_issues\",\n      \"args\": {\n        \"repo\": \"checkout\",\n        \"state\": \"enhancement\",\n        \"label\": \"design\"\n      }\n    }\n  ],\n  \"answer\": \"A issue aberta mais recente com a etiqueta enhancement no repositório checkout e designa sofia.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "checkout",
+       "state": "open",
+       "label": "enhancement"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "checkout",
+       "number": "{{s1.issues[0].number}}",
+       "assignee": "sofia"
+      }
+     }
+    ]
+   },
+   "answer": "A issue aberta mais recente com a etiqueta enhancement no repositório checkout e designa sofia."
+  },
+  {
+   "id": "test-100004-commit_and_push",
+   "template": "commit_and_push",
+   "n_steps": 4,
+   "request": "Quero as modificações pendentes commitadas como \"fix: corrige validação de CPF\" e enviadas pro servidor",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "fix: corrige validação de CPF"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100005-open_pr_current",
+   "template": "open_pr_current",
+   "n_steps": 3,
+   "request": "manda minha branch pro gateway e abre PR contra a main: \"Cria endpoint de health check\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_checkout(branch: 'main')' não existe; s2: ferramenta 'git_create_branch(name: 'health-check')' não existe; s3: ferramenta 'git_push(branch: 'health-check')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "gateway",
+       "title": "Cria endpoint de health check",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100006-announce_pr_title",
+   "template": "announce_pr_title",
+   "n_steps": 2,
+   "request": "Compartilha em #plataforma como se chama o pull request número 10 do repositório api",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_create_pull_request): head e base são iguais",
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"github_create_pull_request\", \"args\": {\"repo\": \"api\", \"title\": \"10\", \"head\": \"main\", \"base\": \"main\", \"body\": \"\"}}], \"answer\": \"Nº do pull request: 10\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "api",
+       "number": 10
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "plataforma",
+       "text": "PR #10: {{s1.title}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100007-todo_to_issue",
+   "template": "todo_to_issue",
+   "n_steps": 2,
+   "request": "Cria no web uma issue cujo título seja a primeira linha com TODO do arquivo src/services/email.py",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_create_issue): repositório 'src/services/email.py' não encontrado (disponíveis: analytics, billing, web)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_create_issue\",\n      \"args\": {\n        \"repo\": \"src/services/email.py\",\n        \"title\": \"TODO\",\n        \"body\": \"\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_grep",
+      "args": {
+       "pattern": "TODO",
+       "path": "src/services/email.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "web",
+       "title": "{{s1.matches[0].line}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100008-assign_to_last_author",
+   "template": "assign_to_last_author",
+   "n_steps": 2,
+   "request": "Coloca como responsável da #4 (dashboard) quem assinou o último commit",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "dashboard",
+       "number": 4,
+       "assignee": "{{s1.commits[0].author}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100009-merge_and_announce",
+   "template": "merge_and_announce",
+   "n_steps": 2,
+   "request": "pode mergear a PR 4 do auth? avisa a galera no #deploys depois",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "auth",
+       "number": 4
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "PR #4 do auth foi mergeado"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100010-date_to_file_commit",
+   "template": "date_to_file_commit",
+   "n_steps": 4,
+   "request": "Quero o docs/ultima-atualizacao.md contendo a data atual, commitado com a mensagem \"feat: adiciona rate limit\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'time_now(timezone?: 'America/Sao_Paulo')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "time_now",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "docs/ultima-atualizacao.md",
+       "content": "{{s1.date}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "docs/ultima-atualizacao.md"
+       ]
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_commit",
+      "args": {
+       "message": "feat: adiciona rate limit"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100011-pr_first_file",
+   "template": "pr_first_file",
+   "n_steps": 2,
+   "request": "o PR 2 do gateway mexe em uns arquivos, me mostra o primeiro deles",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'fs_search_files(pattern: 'PR 2')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "gateway",
+       "number": 2
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s1.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s2.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100012-copy_file",
+   "template": "copy_file",
+   "n_steps": 2,
+   "request": "Quero o tests/test_login_copy.py igualzinho ao tests/test_login.py",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"http_fetch\",\n      \"args\": {\n        \"url\": \"https://example.com/tests/test_login.py\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "tests/test_login.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "tests/test_login_copy.py",
+       "content": "{{s1.content}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100013-chat_to_issue",
+   "template": "chat_to_issue",
+   "n_steps": 2,
+   "request": "Pega a última mensagem postada em #plataforma e registra como issue no repositório infra",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"chat_post_message\",\n      \"args\": {\n        \"channel\": \"#plataforma\",\n        \"text\": \"Pega a última mensagem postada em #plataforma e registra como issue no repositório infra\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "plataforma",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "infra",
+       "title": "{{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100014-issue_and_announce",
+   "template": "issue_and_announce",
+   "n_steps": 2,
+   "request": "No repositório auth, crie a issue \"Fuso horário errado nos relatórios\"; em seguida divulgue o endereço dela no canal #dev",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s2: ferramenta 'github_post_message' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "auth",
+       "title": "Fuso horário errado nos relatórios"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "dev",
+       "text": "Nova issue: {{s1.url}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100015-latest_issue_comment",
+   "template": "latest_issue_comment",
+   "n_steps": 2,
+   "request": "Responda à issue aberta mais nova do repositório notifications com: \"Resolvido na última versão\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "notifications",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "notifications",
+       "number": "{{s1.issues[0].number}}",
+       "body": "Resolvido na última versão"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100016-comment_last_hash",
+   "template": "comment_last_hash",
+   "n_steps": 2,
+   "request": "Informe na issue número 8 do repositório auth qual é o hash do commit mais recente",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "auth",
+       "number": 8,
+       "body": "Corrigido em {{s1.commits[0].hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100017-merge_close_announce",
+   "template": "merge_close_announce",
+   "n_steps": 3,
+   "request": "mergeia a PR 6 e fecha a issue 5 do infra, depois avisa o #deploys",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "infra",
+       "number": 6
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "infra",
+       "number": 5
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "PR #6 mergeado e issue #5 fechada no infra"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100018-pr_with_reviewer",
+   "template": "pr_with_reviewer",
+   "n_steps": 4,
+   "request": "Preciso que hugo revise: abra no repositório docs um pull request \"Melhora mensagens de erro\" da branch atual para a main",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "docs",
+       "title": "Melhora mensagens de erro",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "github_request_reviewers",
+      "args": {
+       "repo": "docs",
+       "number": "{{s3.number}}",
+       "reviewers": [
+        "hugo"
+       ]
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100019-label_and_assign",
+   "template": "label_and_assign",
+   "n_steps": 2,
+   "request": "Na issue número 7 do repositório search: adicionar etiqueta frontend e designar sofia",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "JSON inválido: Expecting ',' delimiter",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_labels",
+      "args": {
+       "repo": "search",
+       "number": 7,
+       "labels": [
+        "frontend"
+       ]
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "search",
+       "number": 7,
+       "assignee": "sofia"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100020-branch_for_issue",
+   "template": "branch_for_issue",
+   "n_steps": 2,
+   "request": "Crie a branch feature/tela-80; depois informe na issue número 3 do repositório infra qual branch foi criada",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/tela-80"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "infra",
+       "number": 3,
+       "body": "Branch criada: {{s1.name}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100022-checkout_latest_pr_branch",
+   "template": "checkout_latest_pr_branch",
+   "n_steps": 2,
+   "request": "Quero revisar localmente o pull request aberto mais recente do repositório mobile; mude para a branch dele",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_pull_requests",
+      "args": {
+       "repo": "mobile",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "{{s1.pull_requests[0].head}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100023-forward_message",
+   "template": "forward_message",
+   "n_steps": 2,
+   "request": "manda no #geral o que falaram por último no #frontend",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"chat_list_channels\", \"args\": {}}], \"answer\": \"O #frontend falou sobre o plano e o que foi feito no #geral.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "frontend",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "geral",
+       "text": "{{s1.messages[0].user}} disse: {{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": "O #frontend falou sobre o plano e o que foi feito no #geral."
+  },
+  {
+   "id": "test-100024-write_commit",
+   "template": "write_commit",
+   "n_steps": 3,
+   "request": "põe \"feature flag checkout_v2 ativa\" no docs/status.md e commita: \"chore: atualiza dependências\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "docs/status.md",
+       "content": "feature flag checkout_v2 ativa"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "docs/status.md"
+       ]
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "chore: atualiza dependências"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100025-commit_and_announce",
+   "template": "commit_and_announce",
+   "n_steps": 4,
+   "request": "commita o que eu mexi como \"fix: corrige upload de imagens grandes\" e joga o hash no #infra",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "fix: corrige upload de imagens grandes"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "infra",
+       "text": "Novo commit: {{s3.hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100026-branch_checkout_write",
+   "template": "branch_checkout_write",
+   "n_steps": 3,
+   "request": "faz uma branch feature/pagination, entra nela e põe \"não mexer: congelado até o release\" no VERSION.txt",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_create_branch(name: 'feature/pagination')' não existe; s2: ferramenta 'git_checkout(branch: 'feature/pagination')' não existe; s3: ferramenta 'fs_write_file(path: 'VERSION.txt', content: 'não mexer: congelado até o release')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/pagination"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "feature/pagination"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "VERSION.txt",
+       "content": "não mexer: congelado até o release"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100027-branch_checkout",
+   "template": "branch_checkout",
+   "n_steps": 2,
+   "request": "preciso de uma branch feature/cache-29, cria e me coloca nela",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/cache-29"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "feature/cache-29"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100028-read_last_commit_file",
+   "template": "read_last_commit_file",
+   "n_steps": 3,
+   "request": "abre aí o primeiro arquivo que o último commit mexeu",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_checkout\",\n      \"args\": {\n        \"branch\": \"main\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_show",
+      "args": {
+       "revision": "{{s1.commits[0].hash}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s2.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s3.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100029-comment_and_close",
+   "template": "comment_and_close",
+   "n_steps": 2,
+   "request": "Responde a issue 6 no repositório auth com \"Feito no PR mais recente\" e marca como fechada",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "auth",
+       "number": 6,
+       "body": "Feito no PR mais recente"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "auth",
+       "number": 6
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100030-assign_latest_labeled",
+   "template": "assign_latest_labeled",
+   "n_steps": 2,
+   "request": "lucas vai cuidar da última issue aberta marcada como security no dashboard, atribui pra essa pessoa",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: 'github_get_issue' não tem o argumento 'state'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "dashboard",
+       "state": "open",
+       "label": "security"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "dashboard",
+       "number": "{{s1.issues[0].number}}",
+       "assignee": "lucas"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100031-commit_and_push",
+   "template": "commit_and_push",
+   "n_steps": 4,
+   "request": "salva tudo que eu mudei num commit \"feat: adiciona endpoint de exportação\" e sobe pro github",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "feat: adiciona endpoint de exportação"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100032-open_pr_current",
+   "template": "open_pr_current",
+   "n_steps": 3,
+   "request": "Preciso de um PR no web com o que tá na branch atual, mirando a main, nome \"Adiciona exportação CSV\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "web",
+       "title": "Adiciona exportação CSV",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100033-announce_pr_title",
+   "template": "announce_pr_title",
+   "n_steps": 2,
+   "request": "o pessoal do #backend precisa saber o título do PR 11 do auth, manda lá",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'github_get_pull_request(repo: 'auth', number: 11)' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "auth",
+       "number": 11
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "backend",
+       "text": "PR #11: {{s1.title}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100034-todo_to_issue",
+   "template": "todo_to_issue",
+   "n_steps": 2,
+   "request": "Cria no docs uma issue cujo título seja a primeira linha com TODO do arquivo src/payments/checkout.py",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_create_issue): repositório 'src/payments' não encontrado (disponíveis: checkout, docs, mobile)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_create_issue\",\n      \"args\": {\n        \"repo\": \"src/payments\",\n        \"title\": \"TODO\",\n        \"body\": \"\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_grep",
+      "args": {
+       "pattern": "TODO",
+       "path": "src/payments/checkout.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "docs",
+       "title": "{{s1.matches[0].line}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100035-assign_to_last_author",
+   "template": "assign_to_last_author",
+   "n_steps": 2,
+   "request": "a issue 6 do api vai pra pessoa que commitou por último",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_log\",\n      \"args\": {\n        \"max_count\": 5\n      }\n    }\n  ],\n  \"answer\": \"The latest commit that was made by the issue 6 is the one with the most recent hash.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "api",
+       "number": 6,
+       "assignee": "{{s1.commits[0].author}}"
+      }
+     }
+    ]
+   },
+   "answer": "The latest commit that was made by the issue 6 is the one with the most recent hash."
+  },
+  {
+   "id": "test-100036-merge_and_announce",
+   "template": "merge_and_announce",
+   "n_steps": 2,
+   "request": "Integra o pull request número 8 do repositório search e notifica o canal #deploys",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "search",
+       "number": 8
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "PR #8 do search foi mergeado"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100037-date_to_file_commit",
+   "template": "date_to_file_commit",
+   "n_steps": 4,
+   "request": "grava a data de hoje no VERSION.txt e já commita: \"fix: corrige upload de imagens grandes\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'time_now(timezone?: 'America/Sao_Paulo')' não existe; s3: 'git_commit' não tem o argumento 'paths'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "time_now",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "VERSION.txt",
+       "content": "{{s1.date}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "VERSION.txt"
+       ]
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_commit",
+      "args": {
+       "message": "fix: corrige upload de imagens grandes"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100038-pr_first_file",
+   "template": "pr_first_file",
+   "n_steps": 2,
+   "request": "o PR 5 do infra mexe em uns arquivos, me mostra o primeiro deles",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_log\",\n      \"args\": {\n        \"max_count\": 1\n      }\n    }\n  ],\n  \"answer\": \"o primeiro commit do PR 5 é: {commits: [{hash, message, author, date}]}\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "infra",
+       "number": 5
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s1.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s2.content}}"
+   },
+   "answer": "o primeiro commit do PR 5 é: {commits: [{hash, message, author, date}]}"
+  },
+  {
+   "id": "test-100039-copy_file",
+   "template": "copy_file",
+   "n_steps": 2,
+   "request": "faz uma cópia do tests/test_login.py em tests/test_login.py.bak",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "tests/test_login.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "tests/test_login.py.bak",
+       "content": "{{s1.content}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100040-chat_to_issue",
+   "template": "chat_to_issue",
+   "n_steps": 2,
+   "request": "o que mandaram por último no #deploys vira issue no billing",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_list_issues): repositório 'your-repo-name' não encontrado (disponíveis: api, billing, search)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_list_issues\",\n      \"args\": {\n        \"repo\": \"your-repo-name\",\n        \"state\": \"open\"\n      }\n    }\n  ],\n  \"answer\": \"O que mandaram por último no #deploys vira issue no billing é um novo problema de implementação no sistema de deploys.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "deploys",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "billing",
+       "title": "{{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100041-issue_and_announce",
+   "template": "issue_and_announce",
+   "n_steps": 2,
+   "request": "No repositório auth, crie a issue \"Upload de imagem falha acima de 5MB\"; em seguida divulgue o endereço dela no canal #plataforma",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s2: ferramenta 'github_list_channels' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "auth",
+       "title": "Upload de imagem falha acima de 5MB"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "plataforma",
+       "text": "Nova issue: {{s1.url}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100042-latest_issue_comment",
+   "template": "latest_issue_comment",
+   "n_steps": 2,
+   "request": "manda um \"Já está em produção\" na issue aberta mais recente do mobile",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "mobile",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "mobile",
+       "number": "{{s1.issues[0].number}}",
+       "body": "Já está em produção"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100043-comment_last_hash",
+   "template": "comment_last_hash",
+   "n_steps": 2,
+   "request": "coloca na #1 do payments o hash do último commit dizendo que corrigiu",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: 'git_commit' não tem o argumento 'paths'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "payments",
+       "number": 1,
+       "body": "Corrigido em {{s1.commits[0].hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100044-merge_close_announce",
+   "template": "merge_close_announce",
+   "n_steps": 3,
+   "request": "Conclua o PR número 7 no repositório payments com merge, feche a issue número 5 e comunique em #infra",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "payments",
+       "number": 7
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "payments",
+       "number": 5
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "infra",
+       "text": "PR #7 mergeado e issue #5 fechada no payments"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100045-pr_with_reviewer",
+   "template": "pr_with_reviewer",
+   "n_steps": 4,
+   "request": "Preciso que marina revise: abra no repositório gateway um pull request \"Corrige timeout no gateway\" da branch atual para a main",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"git_checkout\", \"args\": {\"branch\": \"main\"}}], \"answer\": \"Marina has checked out the main branch.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "gateway",
+       "title": "Corrige timeout no gateway",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "github_request_reviewers",
+      "args": {
+       "repo": "gateway",
+       "number": "{{s3.number}}",
+       "reviewers": [
+        "marina"
+       ]
+      }
+     }
+    ]
+   },
+   "answer": "Marina has checked out the main branch."
+  },
+  {
+   "id": "test-100046-label_and_assign",
+   "template": "label_and_assign",
+   "n_steps": 2,
+   "request": "a #5 do web é bug, etiqueta e manda pro elisa",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"http_fetch\",\n      \"args\": {\n        \"url\": \"https://example.com/bug-report\"\n      }\n    }\n  ],\n  \"answer\": \"A #5 do web é bug, etiqueta e manda pro elisa.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_labels",
+      "args": {
+       "repo": "web",
+       "number": 5,
+       "labels": [
+        "bug"
+       ]
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "web",
+       "number": 5,
+       "assignee": "elisa"
+      }
+     }
+    ]
+   },
+   "answer": "A #5 do web é bug, etiqueta e manda pro elisa."
+  },
+  {
+   "id": "test-100047-branch_for_issue",
+   "template": "branch_for_issue",
+   "n_steps": 2,
+   "request": "faz a branch fix/webhook-dupes pra issue 2 do web e registra o nome dela lá na issue",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "fix/webhook-dupes"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "web",
+       "number": 2,
+       "body": "Branch criada: {{s1.name}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100048-checkout_latest_pr_branch",
+   "template": "checkout_latest_pr_branch",
+   "n_steps": 2,
+   "request": "me coloca na branch da PR aberta mais nova do checkout",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_pull_requests",
+      "args": {
+       "repo": "checkout",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "{{s1.pull_requests[0].head}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100049-forward_message",
+   "template": "forward_message",
+   "n_steps": 2,
+   "request": "manda no #backend o que falaram por último no #dev",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"time_now\", \"args\": {\"timezone\": \"America/Sao_Paulo\"}}], \"answer\": \"O tempo atual é 2023-10-05T14:30:00.000+00:00.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "dev",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "backend",
+       "text": "{{s1.messages[0].user}} disse: {{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": "O tempo atual é 2023-10-05T14:30:00.000+00:00."
+  },
+  {
+   "id": "test-100050-write_commit",
+   "template": "write_commit",
+   "n_steps": 3,
+   "request": "põe \"versão 2.4.0\" no VERSION.txt e commita: \"docs: atualiza README\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "VERSION.txt",
+       "content": "versão 2.4.0"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "VERSION.txt"
+       ]
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "docs: atualiza README"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100051-commit_and_announce",
+   "template": "commit_and_announce",
+   "n_steps": 4,
+   "request": "Registre num commit \"test: cobre caso de cupom expirado\" todas as modificações pendentes e informe o hash resultante em #deploys",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_add(paths: ['test: cobre caso de cupom expirado'])' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "test: cobre caso de cupom expirado"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "Novo commit: {{s3.hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100052-branch_checkout_write",
+   "template": "branch_checkout_write",
+   "n_steps": 3,
+   "request": "Crie a branch hotfix/timeout, mude para ela e então escreva \"release candidate 3\" no arquivo STATUS",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_create_branch(name: 'hotfix/timeout')' não existe; s2: ferramenta 'git_checkout(branch: 'hotfix/timeout')' não existe; s3: ferramenta 'git_add(paths: ['STATUS'])' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "hotfix/timeout"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "hotfix/timeout"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "STATUS",
+       "content": "release candidate 3"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100053-branch_checkout",
+   "template": "branch_checkout",
+   "n_steps": 2,
+   "request": "preciso de uma branch perf/search-index, cria e me coloca nela",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "perf/search-index"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "perf/search-index"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100054-read_last_commit_file",
+   "template": "read_last_commit_file",
+   "n_steps": 3,
+   "request": "abre aí o primeiro arquivo que o último commit mexeu",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_checkout\",\n      \"args\": {\n        \"branch\": \"main\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_show",
+      "args": {
+       "revision": "{{s1.commits[0].hash}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s2.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s3.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100055-comment_and_close",
+   "template": "comment_and_close",
+   "n_steps": 2,
+   "request": "pode encerrar a #7 do api? antes escreve lá: \"Precisamos de mais detalhes\"",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_checkout\",\n      \"args\": {\n        \"branch\": \"main\"\n      }\n    }\n  ],\n  \"answer\": \"Precisamos de mais detalhes\"\n}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "api",
+       "number": 7,
+       "body": "Precisamos de mais detalhes"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "api",
+       "number": 7
+      }
+     }
+    ]
+   },
+   "answer": "Precisamos de mais detalhes"
+  },
+  {
+   "id": "test-100056-assign_latest_labeled",
+   "template": "assign_latest_labeled",
+   "n_steps": 2,
+   "request": "bruno vai cuidar da última issue aberta marcada como enhancement no payments, atribui pra essa pessoa",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: 'github_get_issue' não tem o argumento 'state'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "payments",
+       "state": "open",
+       "label": "enhancement"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "payments",
+       "number": "{{s1.issues[0].number}}",
+       "assignee": "bruno"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100057-commit_and_push",
+   "template": "commit_and_push",
+   "n_steps": 4,
+   "request": "salva tudo que eu mudei num commit \"perf: adiciona índice em orders.created_at\" e sobe pro github",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "perf: adiciona índice em orders.created_at"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100058-open_pr_current",
+   "template": "open_pr_current",
+   "n_steps": 3,
+   "request": "manda minha branch pro search e abre PR contra a main: \"Adiciona testes do checkout\"",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"git_checkout\", \"args\": {\"branch\": \"main\"}}], \"answer\": \"Branch checkout successful.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "search",
+       "title": "Adiciona testes do checkout",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     }
+    ]
+   },
+   "answer": "Branch checkout successful."
+  },
+  {
+   "id": "test-100059-announce_pr_title",
+   "template": "announce_pr_title",
+   "n_steps": 2,
+   "request": "o pessoal do #alertas precisa saber o título do PR 7 do payments, manda lá",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'github_list_pull_requests(repo: 'payments', state?: 'open')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "payments",
+       "number": 7
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "alertas",
+       "text": "PR #7: {{s1.title}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100060-todo_to_issue",
+   "template": "todo_to_issue",
+   "n_steps": 2,
+   "request": "tem um TODO em src/app.py, vira issue no gateway (usa a primeira ocorrência como título)",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_create_issue): repositório 'src/app.py' não encontrado (disponíveis: auth, gateway, payments)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_create_issue\",\n      \"args\": {\n        \"repo\": \"src/app.py\",\n        \"title\": \"TODO\",\n        \"body\": \"\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_grep",
+      "args": {
+       "pattern": "TODO",
+       "path": "src/app.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "gateway",
+       "title": "{{s1.matches[0].line}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100061-assign_to_last_author",
+   "template": "assign_to_last_author",
+   "n_steps": 2,
+   "request": "a issue 10 do billing vai pra pessoa que commitou por último",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_log\",\n      \"args\": {\n        \"max_count\": 5\n      }\n    }\n  ],\n  \"answer\": \"Issue 10 was committed by the last person.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "billing",
+       "number": 10,
+       "assignee": "{{s1.commits[0].author}}"
+      }
+     }
+    ]
+   },
+   "answer": "Issue 10 was committed by the last person."
+  },
+  {
+   "id": "test-100062-merge_and_announce",
+   "template": "merge_and_announce",
+   "n_steps": 2,
+   "request": "Integra o pull request número 2 do repositório gateway e notifica o canal #frontend",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "gateway",
+       "number": 2
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "frontend",
+       "text": "PR #2 do gateway foi mergeado"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100063-date_to_file_commit",
+   "template": "date_to_file_commit",
+   "n_steps": 4,
+   "request": "Quero o notes/deploy.txt contendo a data atual, commitado com a mensagem \"feat: adiciona filtro por data\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "time_now",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "notes/deploy.txt",
+       "content": "{{s1.date}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "notes/deploy.txt"
+       ]
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_commit",
+      "args": {
+       "message": "feat: adiciona filtro por data"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100064-pr_first_file",
+   "template": "pr_first_file",
+   "n_steps": 2,
+   "request": "o PR 4 do billing mexe em uns arquivos, me mostra o primeiro deles",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_checkout(branch: str)' não existe; s2: ferramenta 'git_list_branches()' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "billing",
+       "number": 4
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s1.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s2.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100065-copy_file",
+   "template": "copy_file",
+   "n_steps": 2,
+   "request": "faz uma cópia do tests/test_checkout.py em tests/test_checkout_copy.py",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "tests/test_checkout.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "tests/test_checkout_copy.py",
+       "content": "{{s1.content}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100066-chat_to_issue",
+   "template": "chat_to_issue",
+   "n_steps": 2,
+   "request": "o que mandaram por último no #infra vira issue no payments",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_list_issues): repositório 'infra' não encontrado (disponíveis: checkout, payments, search)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_list_issues\",\n      \"args\": {\n        \"repo\": \"infra\",\n        \"state\": \"open\"\n      }\n    }\n  ],\n  \"answer\": \"O que mandaram por último no #infra vira issue no payments é um novo problema de infraestrutura no sistema de pagamentos.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "infra",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "payments",
+       "title": "{{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100067-issue_and_announce",
+   "template": "issue_and_announce",
+   "n_steps": 2,
+   "request": "cria issue \"Cache não invalida após deploy\" no analytics e joga o link no #geral",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "analytics",
+       "title": "Cache não invalida após deploy"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "geral",
+       "text": "Nova issue: {{s1.url}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100068-latest_issue_comment",
+   "template": "latest_issue_comment",
+   "n_steps": 2,
+   "request": "Responda à issue aberta mais nova do repositório api com: \"Precisamos de mais detalhes\"",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"http_fetch\",\n      \"args\": {\n        \"url\": \"https://api.example.com/issues\"\n      }\n    }\n  ],\n  \"answer\": \"A issue aberta mais nova do repositório api não foi encontrada. Por favor, verifique se o repositório está aberto e o número da issue está correto.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "api",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "api",
+       "number": "{{s1.issues[0].number}}",
+       "body": "Precisamos de mais detalhes"
+      }
+     }
+    ]
+   },
+   "answer": "A issue aberta mais nova do repositório api não foi encontrada. Por favor, verifique se o repositório está aberto e o número da issue está correto."
+  },
+  {
+   "id": "test-100069-comment_last_hash",
+   "template": "comment_last_hash",
+   "n_steps": 2,
+   "request": "coloca na #2 do web o hash do último commit dizendo que corrigiu",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "web",
+       "number": 2,
+       "body": "Corrigido em {{s1.commits[0].hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100070-merge_close_announce",
+   "template": "merge_close_announce",
+   "n_steps": 3,
+   "request": "Conclua o PR número 5 no repositório notifications com merge, feche a issue número 4 e comunique em #geral",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "notifications",
+       "number": 5
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "notifications",
+       "number": 4
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "geral",
+       "text": "PR #5 mergeado e issue #4 fechada no notifications"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100071-pr_with_reviewer",
+   "template": "pr_with_reviewer",
+   "n_steps": 4,
+   "request": "faz o PR \"Implementa dark mode\" da branch atual no docs e chama paula pra revisar",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_create_branch(name: 'dark mode')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "docs",
+       "title": "Implementa dark mode",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "github_request_reviewers",
+      "args": {
+       "repo": "docs",
+       "number": "{{s3.number}}",
+       "reviewers": [
+        "paula"
+       ]
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100072-label_and_assign",
+   "template": "label_and_assign",
+   "n_steps": 2,
+   "request": "a #3 do notifications é performance, etiqueta e manda pro carla",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"http_fetch\",\n      \"args\": {\n        \"url\": \"https://api.notifications.com/3/action\"\n      }\n    }\n  ],\n  \"answer\": \"A #3 do notifications é performance, etiqueta e manda pro carla.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_labels",
+      "args": {
+       "repo": "notifications",
+       "number": 3,
+       "labels": [
+        "performance"
+       ]
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "notifications",
+       "number": 3,
+       "assignee": "carla"
+      }
+     }
+    ]
+   },
+   "answer": "A #3 do notifications é performance, etiqueta e manda pro carla."
+  },
+  {
+   "id": "test-100073-branch_for_issue",
+   "template": "branch_for_issue",
+   "n_steps": 2,
+   "request": "faz a branch feat/dark-mode pra issue 7 do checkout e registra o nome dela lá na issue",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feat/dark-mode"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "checkout",
+       "number": 7,
+       "body": "Branch criada: {{s1.name}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100074-checkout_latest_pr_branch",
+   "template": "checkout_latest_pr_branch",
+   "n_steps": 2,
+   "request": "Quero revisar localmente o pull request aberto mais recente do repositório dashboard; mude para a branch dele",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_pull_requests",
+      "args": {
+       "repo": "dashboard",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "{{s1.pull_requests[0].head}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100075-forward_message",
+   "template": "forward_message",
+   "n_steps": 2,
+   "request": "manda no #deploys o que falaram por último no #backend",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: 'http_fetch' não tem o argumento 'status'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "backend",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "{{s1.messages[0].user}} disse: {{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100076-write_commit",
+   "template": "write_commit",
+   "n_steps": 3,
+   "request": "Atualize o arquivo docs/status.md com o conteúdo \"deploy liberado\" e registre um commit com a mensagem \"fix: corrige upload de imagens grandes\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "docs/status.md",
+       "content": "deploy liberado"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "docs/status.md"
+       ]
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "fix: corrige upload de imagens grandes"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100077-commit_and_announce",
+   "template": "commit_and_announce",
+   "n_steps": 4,
+   "request": "commita o que eu mexi como \"perf: adiciona índice em orders.created_at\" e joga o hash no #backend",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (git_commit): nada para commitar: use git_add antes",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_commit\",\n      \"args\": {\n        \"message\": \"perf: adiciona índice em orders.created_at\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "perf: adiciona índice em orders.created_at"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "backend",
+       "text": "Novo commit: {{s3.hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100078-branch_checkout_write",
+   "template": "branch_checkout_write",
+   "n_steps": 3,
+   "request": "Crie a branch feature/health-check, mude para ela e então escreva \"manutenção agendada para sábado\" no arquivo docs/ultima-atualizacao.md",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_create_branch(name: 'feature/health-check')' não existe; s2: ferramenta 'git_checkout(branch: 'feature/health-check')' não existe; s3: ferramenta 'fs_write_file(path: 'docs/ultima-atualizacao.md', content: 'manutenção agendada para sábado')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/health-check"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "feature/health-check"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "docs/ultima-atualizacao.md",
+       "content": "manutenção agendada para sábado"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100079-branch_checkout",
+   "template": "branch_checkout",
+   "n_steps": 2,
+   "request": "Abre uma branch feature/busca-53 a partir da atual e já entra nela",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (git_checkout): a branch 'feature/busca-53' não existe",
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"git_checkout\", \"args\": {\"branch\": \"feature/busca-53\"}}], \"answer\": \"Branch 'feature/busca-53' has been checked out.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/busca-53"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "feature/busca-53"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100080-read_last_commit_file",
+   "template": "read_last_commit_file",
+   "n_steps": 3,
+   "request": "abre aí o primeiro arquivo que o último commit mexeu",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_checkout\",\n      \"args\": {\n        \"branch\": \"main\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_show",
+      "args": {
+       "revision": "{{s1.commits[0].hash}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s2.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s3.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100081-comment_and_close",
+   "template": "comment_and_close",
+   "n_steps": 2,
+   "request": "Responde a issue 5 no repositório gateway com \"Vou investigar hoje\" e marca como fechada",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (git_checkout): a branch 'gateway' não existe",
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"git_checkout\", \"args\": {\"branch\": \"gateway\"}}, {\"id\": \"s2\", \"tool\": \"git_add\", \"args\": {\"paths\": [\"gateway\"]}}, {\"id\": \"s3\", \"tool\": \"git_commit\", \"args\": {\"message\": \"Vou investigar hoje\"}}], \"answer\": \"Issue 5 has been closed.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "gateway",
+       "number": 5,
+       "body": "Vou investigar hoje"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "gateway",
+       "number": 5
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100082-assign_latest_labeled",
+   "template": "assign_latest_labeled",
+   "n_steps": 2,
+   "request": "Encontra a issue aberta mais recente com a etiqueta urgent no repositório analytics e designa paula",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "answer: índice [0] fora da lista (tamanho 0)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_list_issues\",\n      \"args\": {\n        \"repo\": \"analytics\",\n        \"state\": \"urgent\",\n        \"label\": \"design\"\n      }\n    }\n  ],\n  \"answer\": \"A issue aberta mais recente com a etiqueta urgent no repositório analytics é: {{s1.issues[0].number}}.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "analytics",
+       "state": "open",
+       "label": "urgent"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "analytics",
+       "number": "{{s1.issues[0].number}}",
+       "assignee": "paula"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100083-commit_and_push",
+   "template": "commit_and_push",
+   "n_steps": 4,
+   "request": "Quero as modificações pendentes commitadas como \"fix: corrige crash ao abrir notificações\" e enviadas pro servidor",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_add",
+      "args": {
+       "paths": "{{s1.modified}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_commit",
+      "args": {
+       "message": "fix: corrige crash ao abrir notificações"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100084-open_pr_current",
+   "template": "open_pr_current",
+   "n_steps": 3,
+   "request": "Preciso de um PR no infra com o que tá na branch atual, mirando a main, nome \"Adiciona rate limit\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "infra",
+       "title": "Adiciona rate limit",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100085-announce_pr_title",
+   "template": "announce_pr_title",
+   "n_steps": 2,
+   "request": "o pessoal do #suporte precisa saber o título do PR 5 do docs, manda lá",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "answer: '{{s1.issue.title}}' inválido: campo 'issue' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "docs",
+       "number": 5
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "suporte",
+       "text": "PR #5: {{s1.title}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100086-todo_to_issue",
+   "template": "todo_to_issue",
+   "n_steps": 2,
+   "request": "tem um TODO em src/services/email.py, vira issue no payments (usa a primeira ocorrência como título)",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1 (github_create_issue): repositório 'src/services/email.py' não encontrado (disponíveis: analytics, api, payments)",
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"github_create_issue\",\n      \"args\": {\n        \"repo\": \"src/services/email.py\",\n        \"title\": \"TODO\",\n        \"body\": \"vira issue no payments (usa a primeira ocorrência como título)\"\n      }\n    }\n  ],\n  \"answer\": \"\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_grep",
+      "args": {
+       "pattern": "TODO",
+       "path": "src/services/email.py"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "payments",
+       "title": "{{s1.matches[0].line}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100087-assign_to_last_author",
+   "template": "assign_to_last_author",
+   "n_steps": 2,
+   "request": "Coloca como responsável da #5 (dashboard) quem assinou o último commit",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "dashboard",
+       "number": 5,
+       "assignee": "{{s1.commits[0].author}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100088-merge_and_announce",
+   "template": "merge_and_announce",
+   "n_steps": 2,
+   "request": "pode mergear a PR 6 do mobile? avisa a galera no #releases depois",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "mobile",
+       "number": 6
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "releases",
+       "text": "PR #6 do mobile foi mergeado"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100089-date_to_file_commit",
+   "template": "date_to_file_commit",
+   "n_steps": 4,
+   "request": "grava a data de hoje no docs/ultima-atualizacao.md e já commita: \"feat: adiciona endpoint de exportação\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'time_now(timezone?: 'America/Sao_Paulo')' não existe; s2: 'fs_write_file' não tem o argumento 'size'; s3: 'git_commit' não tem o argumento 'files'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "time_now",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "docs/ultima-atualizacao.md",
+       "content": "{{s1.date}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "git_add",
+      "args": {
+       "paths": [
+        "docs/ultima-atualizacao.md"
+       ]
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "git_commit",
+      "args": {
+       "message": "feat: adiciona endpoint de exportação"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100090-pr_first_file",
+   "template": "pr_first_file",
+   "n_steps": 2,
+   "request": "o PR 2 do billing mexe em uns arquivos, me mostra o primeiro deles",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'fs_search_files(pattern: 'billing')' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_get_pull_request",
+      "args": {
+       "repo": "billing",
+       "number": 2
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "{{s1.files[0]}}"
+      }
+     }
+    ],
+    "answer": "{{s2.content}}"
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100091-copy_file",
+   "template": "copy_file",
+   "n_steps": 2,
+   "request": "faz uma cópia do CHANGELOG.md em CHANGELOG_copy.md",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "{\"steps\": [{\"id\": \"s1\", \"tool\": \"http_fetch\", \"args\": {\"url\": \"https://github.com/your-repo/CHANGELOG.md\"}}], \"answer\": \"A cópia do CHANGELOG.md foi feita em CHANGELOG_copy.md.\"}",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "fs_read_file",
+      "args": {
+       "path": "CHANGELOG.md"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "fs_write_file",
+      "args": {
+       "path": "CHANGELOG_copy.md",
+       "content": "{{s1.content}}"
+      }
+     }
+    ]
+   },
+   "answer": "A cópia do CHANGELOG.md foi feita em CHANGELOG_copy.md."
+  },
+  {
+   "id": "test-100092-chat_to_issue",
+   "template": "chat_to_issue",
+   "n_steps": 2,
+   "request": "o que mandaram por último no #releases vira issue no checkout",
+   "success": false,
+   "exec_ok": true,
+   "attempts": 1,
+   "error": null,
+   "plan": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"s1\",\n      \"tool\": \"git_list_branches\",\n      \"args\": {}\n    }\n  ],\n  \"answer\": \"O último commit no #releases vira issue no checkout foi o commit com hash '3a7b2c1'.\"\n}\n```",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "chat_read_messages",
+      "args": {
+       "channel": "releases",
+       "limit": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "checkout",
+       "title": "{{s1.messages[0].text}}"
+      }
+     }
+    ]
+   },
+   "answer": "O último commit no #releases vira issue no checkout foi o commit com hash '3a7b2c1'."
+  },
+  {
+   "id": "test-100093-issue_and_announce",
+   "template": "issue_and_announce",
+   "n_steps": 2,
+   "request": "cria issue \"Logs com dados sensíveis\" no dashboard e joga o link no #frontend",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_create_issue",
+      "args": {
+       "repo": "dashboard",
+       "title": "Logs com dados sensíveis"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "frontend",
+       "text": "Nova issue: {{s1.url}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100094-latest_issue_comment",
+   "template": "latest_issue_comment",
+   "n_steps": 2,
+   "request": "Responda à issue aberta mais nova do repositório docs com: \"Priorizado para a próxima sprint\"",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_issues",
+      "args": {
+       "repo": "docs",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "docs",
+       "number": "{{s1.issues[0].number}}",
+       "body": "Priorizado para a próxima sprint"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100095-comment_last_hash",
+   "template": "comment_last_hash",
+   "n_steps": 2,
+   "request": "Informe na issue número 1 do repositório billing qual é o hash do commit mais recente",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_log",
+      "args": {
+       "max_count": 1
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "billing",
+       "number": 1,
+       "body": "Corrigido em {{s1.commits[0].hash}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100096-merge_close_announce",
+   "template": "merge_close_announce",
+   "n_steps": 3,
+   "request": "Conclua o PR número 2 no repositório search com merge, feche a issue número 1 e comunique em #deploys",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'git_checkout(branch: 'main')' não existe; s2: ferramenta 'git_merge_pull_request(repo: 'search', number: 2)' não existe; s3: ferramenta 'github_close_issue(repo: 'search', number: 1)' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_merge_pull_request",
+      "args": {
+       "repo": "search",
+       "number": 2
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_close_issue",
+      "args": {
+       "repo": "search",
+       "number": 1
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "chat_post_message",
+      "args": {
+       "channel": "deploys",
+       "text": "PR #2 mergeado e issue #1 fechada no search"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100097-pr_with_reviewer",
+   "template": "pr_with_reviewer",
+   "n_steps": 4,
+   "request": "faz o PR \"Adiciona testes do checkout\" da branch atual no notifications e chama rafa pra revisar",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_status",
+      "args": {}
+     },
+     {
+      "id": "s2",
+      "tool": "git_push",
+      "args": {
+       "branch": "{{s1.branch}}"
+      }
+     },
+     {
+      "id": "s3",
+      "tool": "github_create_pull_request",
+      "args": {
+       "repo": "notifications",
+       "title": "Adiciona testes do checkout",
+       "head": "{{s1.branch}}",
+       "base": "main"
+      }
+     },
+     {
+      "id": "s4",
+      "tool": "github_request_reviewers",
+      "args": {
+       "repo": "notifications",
+       "number": "{{s3.number}}",
+       "reviewers": [
+        "rafa"
+       ]
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100098-label_and_assign",
+   "template": "label_and_assign",
+   "n_steps": 2,
+   "request": "Na issue número 4 do repositório api: adicionar etiqueta bug e designar iris",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "s1: ferramenta 'github_add_labels(repo: 'api', number: 4, labels: ['bug', 'design'])' não existe",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_add_labels",
+      "args": {
+       "repo": "api",
+       "number": 4,
+       "labels": [
+        "bug"
+       ]
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_assign_issue",
+      "args": {
+       "repo": "api",
+       "number": 4,
+       "assignee": "iris"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100099-branch_for_issue",
+   "template": "branch_for_issue",
+   "n_steps": 2,
+   "request": "faz a branch feature/export-csv pra issue 9 do docs e registra o nome dela lá na issue",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "git_create_branch",
+      "args": {
+       "name": "feature/export-csv"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "github_add_issue_comment",
+      "args": {
+       "repo": "docs",
+       "number": 9,
+       "body": "Branch criada: {{s1.name}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  },
+  {
+   "id": "test-100100-checkout_latest_pr_branch",
+   "template": "checkout_latest_pr_branch",
+   "n_steps": 2,
+   "request": "Quero revisar localmente o pull request aberto mais recente do repositório analytics; mude para a branch dele",
+   "success": false,
+   "exec_ok": false,
+   "attempts": 1,
+   "error": "cada passo precisa de 'tool'",
+   "plan": "",
+   "gold": {
+    "steps": [
+     {
+      "id": "s1",
+      "tool": "github_list_pull_requests",
+      "args": {
+       "repo": "analytics",
+       "state": "open"
+      }
+     },
+     {
+      "id": "s2",
+      "tool": "git_checkout",
+      "args": {
+       "branch": "{{s1.pull_requests[0].head}}"
+      }
+     }
+    ]
+   },
+   "answer": ""
+  }
+ ]
+}

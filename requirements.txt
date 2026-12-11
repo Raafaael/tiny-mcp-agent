@@ -1,0 +1,9 @@
+# PyTorch com CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch
+transformers>=4.56
+peft>=0.17
+accelerate
+sentence-transformers>=3
+mcp[cli]>=2.0
+numpy
+pytest
